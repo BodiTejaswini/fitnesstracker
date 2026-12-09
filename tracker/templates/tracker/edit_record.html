@@ -1,0 +1,39 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Fitness Record | FitBloom</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+<body>
+<div class="container">
+    <section class="form-card">
+        <h2>✏️ Edit Fitness Record</h2>
+        <p class="muted">Update your fitness information.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Weight (kg)</label>
+            <input type="number" name="weight" value="{{ record.weight }}" min="1" step="0.1" required>
+
+            <label>Height (cm)</label>
+            <input type="number" name="height" value="{{ record.height }}" min="1" step="0.1" required>
+
+            <label>Daily Steps</label>
+            <input type="number" name="steps" value="{{ record.steps }}" min="0" max="50000" required>
+
+            <label>Exercise Duration (minutes)</label>
+            <input type="number" name="duration" value="{{ record.exercise_duration }}" min="0" max="300" required>
+
+            <button type="submit">Update Record 💜</button>
+        </form>
+
+        <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+    </section>
+</div>
+</body>
+</html>

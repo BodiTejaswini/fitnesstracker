@@ -1,0 +1,29 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join FitBloom</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>🌸 Join FitBloom</h1>
+        <p>Create your account and start your fitness journey.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Create Account ✨</button>
+        </form>
+
+        <p>Already registered?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

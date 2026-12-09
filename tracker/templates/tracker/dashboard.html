@@ -1,0 +1,213 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitBloom | Fitness Dashboard</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">🌸 FitBloom</div>
+        <div class="profile">
+            Hello, {{ request.user.username }}!
+            <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <span class="eyebrow">YOUR FITNESS JOURNEY</span>
+            <h1>Small Steps.<br>Stronger You. 💜</h1>
+            <p>Every little effort brings you closer to your goals.</p>
+        </div>
+        <div class="welcome-icon">🏃‍♀️</div>
+    </section>
+
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    <h2 class="section-title">Your Weekly Progress 📊</h2>
+
+    <div class="cards">
+        <div class="card pink">
+            <div class="card-icon">🔥</div>
+            <h3>Weekly Calories</h3>
+            <p>{{ weekly_stats.total_calories }} <small>kcal</small></p>
+        </div>
+
+        <div class="card purple">
+            <div class="card-icon">👟</div>
+            <h3>Total Weekly Steps</h3>
+            <p>{{ weekly_stats.total_steps }}</p>
+        </div>
+
+        <div class="card peach">
+            <div class="card-icon">📈</div>
+            <h3>Average Daily Steps</h3>
+            <p>{{ weekly_stats.average_steps }}</p>
+        </div>
+    </div>
+
+    <p class="muted weekly-bmi">
+        Weekly average BMI: {{ weekly_stats.average_bmi }}
+    </p>
+
+    <h2 class="section-title">Your Fitness Overview</h2>
+
+    <div class="cards">
+        <div class="card pink">
+            <div class="card-icon">🔥</div>
+            <h3>Latest Calories</h3>
+            <p>{% if latest %}{{ latest.calories_burned }}{% else %}0{% endif %} <small>kcal</small></p>
+        </div>
+
+        <div class="card purple">
+            <div class="card-icon">👟</div>
+            <h3>Latest Steps</h3>
+            <p>{% if latest %}{{ latest.steps }}{% else %}0{% endif %}</p>
+        </div>
+
+        <div class="card peach">
+            <div class="card-icon">⚖️</div>
+            <h3>Latest BMI</h3>
+            <p>{% if latest %}{{ latest.bmi }}{% else %}--{% endif %}</p>
+        </div>
+    </div>
+
+    <div class="main-grid">
+
+        <section class="form-card">
+            <span class="eyebrow">PERSONAL WELLNESS</span>
+            <h2>Track Your Activity 🌷</h2>
+            <p class="muted">Enter your daily fitness details.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-grid">
+                    <div>
+                        <label>Weight (kg)</label>
+                        <input type="number" name="weight" min="1" max="300"
+                               step="0.1" placeholder="e.g. 60" required>
+                    </div>
+
+                    <div>
+                        <label>Height (cm)</label>
+                        <input type="number" name="height" min="1" max="250"
+                               step="0.1" placeholder="e.g. 165" required>
+                    </div>
+
+                    <div>
+                        <label>Daily Steps</label>
+                        <input type="number" name="steps" min="0" max="50000"
+                               placeholder="e.g. 5000" required>
+                    </div>
+
+                    <div>
+                        <label>Exercise (minutes)</label>
+                        <input type="number" name="duration" min="0" max="300"
+                               placeholder="e.g. 30" required>
+                    </div>
+                </div>
+
+                <button type="submit">Save My Fitness Data ✨</button>
+            </form>
+        </section>
+
+        <section class="history-card">
+            <span class="eyebrow">YOUR PROGRESS</span>
+            <h2>Weekly Activity History 📈</h2>
+            <p class="muted">Calories recorded during the last seven days.</p>
+
+            <div class="chart-wrapper">
+                <canvas id="fitnessChart"></canvas>
+            </div>
+        </section>
+
+    </div>
+
+    <section class="records-card">
+        <h2>Recent Fitness Records</h2>
+
+        {% for record in records %}
+        <div class="record-row">
+            <span>{{ record.date|date:"d M Y" }}</span>
+            <span>{{ record.steps }} steps</span>
+            <span>{{ record.bmi }} BMI</span>
+            <strong>{{ record.calories_burned }} kcal</strong>
+
+            <div class="record-actions">
+                <a href="{% url 'edit_record' record.id %}">Edit</a>
+
+                <form method="POST"
+                      action="{% url 'delete_record' record.id %}"
+                      onsubmit="return confirm('Delete this fitness record?');">
+                    {% csrf_token %}
+                    <button type="submit" class="delete-btn">Delete</button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <p class="muted">No records yet. Add your first fitness entry!</p>
+        {% endfor %}
+    </section>
+
+    <footer>Made with 💜 by FitBloom | Your wellness, your journey.</footer>
+
+</div>
+
+{{ weekly_history|json_script:"weekly-fitness-history" }}
+
+<script>
+const historyData = JSON.parse(
+    document.getElementById("weekly-fitness-history").textContent
+);
+
+const labels = historyData.map(item =>
+    new Date(item.date).toLocaleDateString()
+);
+
+const caloriesData = historyData.map(item =>
+    item.calories_burned
+);
+
+new Chart(document.getElementById("fitnessChart"), {
+    type: "line",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Calories Burned",
+            data: caloriesData,
+            borderColor: "#8055e8",
+            backgroundColor: "rgba(128,85,232,0.12)",
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: { beginAtZero: true }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
