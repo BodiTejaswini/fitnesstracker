@@ -1,7 +1,7 @@
 
-# 🌸 FitBloom – Personal Fitness Tracker
+# 🌸 DailyFit – Personal Fitness Tracker
 
-FitBloom is a Django-based personal fitness tracking web application that helps users record their daily physical activities and monitor their fitness progress through a personalized dashboard.
+DailyFit is a Django-based personal fitness tracking web application that helps users record their daily physical activities and monitor their fitness progress through a personalized dashboard.
 
 ## ✨ Features
 
@@ -43,7 +43,6 @@ cd fitnesstracker
 ```bash
 python -m venv venv
 ```
-
 ### 3. Activate the environment
 
 Windows:

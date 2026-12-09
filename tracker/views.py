@@ -21,7 +21,7 @@ def register_view(request):
     if request.method == "POST" and form.is_valid():
         user = form.save()
         login(request, user)
-        messages.success(request, "Welcome to FitBloom!")
+        messages.success(request, "Welcome to DailyFit!")
         return redirect("dashboard")
 
     return render(request, "tracker/register.html", {"form": form})

@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitBloom | Fitness Dashboard</title>
+    <title>DailyFit | Fitness Dashboard</title>
     <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -14,7 +14,7 @@
 <div class="container">
 
     <header>
-        <div class="logo">🌸 FitBloom</div>
+        <div class="logo">🌸 DailyFit</div>
         <div class="profile">
             Hello, {{ request.user.username }}!
             <form method="POST" action="{% url 'logout' %}" class="logout-form">
@@ -163,7 +163,7 @@
         {% endfor %}
     </section>
 
-    <footer>Made with 💜 by FitBloom | Your wellness, your journey.</footer>
+    <footer>Made with 💜 by DailyFit | Your wellness, your journey.</footer>
 
 </div>
 
