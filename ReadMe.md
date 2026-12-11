@@ -1,9 +1,10 @@
-
 # 🌸 DailyFit – Personal Fitness Tracker
 
-Live Website: https://fitnesstracker-29j1.onrender.com
-
 DailyFit is a Django-based personal fitness tracking web application that helps users record their daily physical activities and monitor their fitness progress through a personalized dashboard.
+
+## 🚀 Live Demo
+
+**[Click here to explore DailyFit](https://fitnesstracker-29j1.onrender.com)**
 
 ## ✨ Features
 
@@ -45,9 +46,10 @@ cd fitnesstracker
 ```bash
 python -m venv venv
 ```
+
 ### 3. Activate the environment
 
-Windows:
+**Windows:**
 
 ```bash
 venv\Scripts\activate
@@ -88,9 +90,9 @@ Open http://127.0.0.1:8000/ in your browser.
 
 **Bodi Tejaswini**
 
-GitHub: https://github.com/BodiTejaswini
-
-Portfolio: https://boditejaswini.vercel.app
+- **GitHub:** https://github.com/BodiTejaswini
+- **Portfolio:** https://boditejaswini.vercel.app
+- **Live Project:** https://fitnesstracker-29j1.onrender.com
 
 ---
 
