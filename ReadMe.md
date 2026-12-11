@@ -1,6 +1,8 @@
 
 # 🌸 DailyFit – Personal Fitness Tracker
 
+Live Website: https://fitnesstracker-29j1.onrender.com
+
 DailyFit is a Django-based personal fitness tracking web application that helps users record their daily physical activities and monitor their fitness progress through a personalized dashboard.
 
 ## ✨ Features
